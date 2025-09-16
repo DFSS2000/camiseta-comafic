@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camiseta COMAFIC + COMOCIG 2K25</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #000;
+            color: #ffd700;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .product-img {
+            width: 100%;
+            max-width: 400px;
+            display: block;
+            margin: 0 auto 20px;
+            border-radius: 8px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #ffd700;
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #e6c200;
+        }
+        #payment-section {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+        }
+        #qr-canvas {
+            margin: 20px auto;
+            display: block;
+        }
+        #proof-section {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+            margin-top: 20px;
+        }
+        .access-form {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Página de Acesso Simples (captura dados iniciais) -->
+    <div id="access-page" class="access-form">
+        <h2>Acesso à Loja</h2>
+        <form id="access-form">
+            <label for="access-name">Nome Completo:</label>
+            <input type="text" id="access-name" required>
+            
+            <label for="access-email">Email:</label>
+            <input type="email" id="access-email" required>
+            
+            <label for="access-phone">Telefone/WhatsApp:</label>
+            <input type="tel" id="access-phone" required>
+            
+            <button type="submit">Entrar e Comprar</button>
+        </form>
+        <p style="text-align: center; margin-top: 10px;">Pedidos até 25 de Setembro de 2025</p>
+    </div>
+
+    <!-- Página Principal (oculta inicialmente) -->
+    <div id="main-page" class="hidden">
+        <header>
+            <h1>Camiseta COMAFIC + COMOCIG 2K25</h1>
+            <p>R$ 40,00 - Pagamento à Vista via Pix</p>
+            <p>Pedidos até 25 de Setembro de 2025</p>
+        </header>
+        <div class="container">
+            <img src="https://via.placeholder.com/400x500/000000/FFD700?text=Camiseta+COMAFIC" alt="Camiseta COMAFIC + COMOCIG 2K25" class="product-img">
+            <p>Camiseta preta de alta qualidade com design exclusivo. Missão, Visão e Valores inspirados na fé. Perfeita para eventos e uso diário!</p>
+            
+            <form id="order-form">
+                <label for="name">Nome (já preenchido):</label>
+                <input type="text" id="name" readonly>
+                
+                <label for="email">Email (já preenchido):</label>
+                <input type="email" id="email" readonly>
+                
+                <label for="phone">Telefone/WhatsApp (já preenchido):</label>
+                <input type="tel" id="phone" readonly>
+                
+                <label for="size">Tamanho:</label>
+                <select id="size" required>
+                    <option value="">Selecione</option>
+                    <option value="P">P</option>
+                    <option value="M">M</option>
+                    <option value="G">G</option>
+                    <option value="GG">GG</option>
+                </select>
+                
+                <label for="quantity">Quantidade:</label>
+                <input type="number" id="quantity" min="1" value="1" required>
+                
+                <label for="address">Endereço de Entrega:</label>
+                <input type="text" id="address" placeholder="Rua, número, bairro, cidade, CEP" required>
+                
+                <button type="submit">Gerar Pix e Fazer Pedido</button>
+            </form>
+            
+            <div id="payment-section">
+                <h2>Valor Total: R$ <span id="total"></span></h2>
+                <p>Escaneie o QR Code Pix abaixo para pagar. O código é dinâmico baseado no total.</p>
+                <canvas id="qr-canvas"></canvas>
+                <p><strong>Sua Chave Pix:</strong> comprovante@exemplo.com (substitua pela sua real no código JS)</p>
+                <button id="paid-button">Paguei! Enviar Comprovante via WhatsApp</button>
+            </div>
+            
+            <div id="proof-section">
+                <h3>Envie o Comprovante</h3>
+                <p>Abra o WhatsApp abaixo e anexe a foto do comprovante de pagamento junto com a mensagem.</p>
+                <button id="send-proof-button">Abrir WhatsApp</button>
+            </div>
+        </div>
+        <footer>
+            <p>Contato: WhatsApp (63) 99210-5628</p>
+        </footer>
+    </div>
+
+    <script>
+        // Configurações Pix - SUBSTITUA PELOS SEUS DADOS REAIS
+        const PIX_CONFIG = {
+            merchantName: 'COMAFIC COMOCIG', // Nome do beneficiário
+            merchantCity: 'SUA_CIDADE', // Cidade
+            pixKey: 'comprovante@exemplo.com', // Sua chave Pix (email, CPF, telefone ou chave aleatória)
+            description: 'Compra Camiseta COMAFIC 2K25' // Descrição
+        };
+
+        // Função para gerar payload Pix (EMV QR Code)
+        function generatePixPayload(amount) {
+            const payload = [];
+            
+            // ID do payload (00)
+            payload.push('000201');
+            
+            // Merchant Account Information (26)
+            const gui = 'br.gov.bcb.pix01' + String.fromCharCode(1) + '01' + String.fromCharCode(PIX_CONFIG.pixKey.length) + PIX_CONFIG.pixKey;
+            const merchantInfo = '2601' + String.fromCharCode(gui.length) + gui + '52040000';
+            payload.push(merchantInfo);
+            
+            // Transaction Amount (54)
+            payload.push('5403' + amount.toFixed(2).replace('.', ''));
+            
+            // Transaction ID (58) - Opcional, use um ID único se quiser
+            // payload.push('5802BR'); // País
+            
+            // Merchant Category Code (52) - 0000 para genérico
+            payload.push('5303' + '986'); // CRC? Não, 52 é MCC: '52040000'
+            
+            // Country Code (58)
+            payload.push('5802BR');
+            
+            // Merchant Name (59)
+            payload.push('59' + String.fromCharCode(PIX_CONFIG.merchantName.length) + PIX_CONFIG.merchantName);
+            
+            // Merchant City (60)
+            payload.push('60' + String.fromCharCode(PIX_CONFIG.merchantCity.length) + PIX_CONFIG.merchantCity);
+            
+            // Additional Data (62) - TxId opcional
+            payload.push('62' + String.fromCharCode(5) + '05' + String.fromCharCode(PIX_CONFIG.description.length) + PIX_CONFIG.description);
+            
+            // CRC16 (63)
+            const fullPayload = payload.join('');
+            const crc = calculateCRC16(fullPayload);
+            payload.push('6304' + crc);
+            
+            return fullPayload + crc;
+        }
+
+        // Função para calcular CRC16 (para Pix)
+        function calculateCRC16(data) {
+            let crc = 0xFFFF;
+            for (let i = 0; i < data.length; i++) {
+                crc ^= data.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    if (crc & 0x8000) {
+                        crc = (crc << 1) ^ 0x1021;
+                    } else {
+                        crc = crc << 1;
+                    }
+                    crc &= 0xFFFF;
+                }
+            }
+            return crc.toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        // Event Listeners
+        const accessForm = document.getElementById('access-form');
+        const accessPage = document.getElementById('access-page');
+        const mainPage = document.getElementById('main-page');
+        const orderForm = document.getElementById('order-form');
+        const paymentSection = document.getElementById('payment-section');
+        const proofSection = document.getElementById('proof-section');
+        const totalSpan = document.getElementById('total');
+        const paidButton = document.getElementById('paid-button');
+        const sendProofButton = document.getElementById('send-proof-button');
+        const qrCanvas = document.getElementById('qr-canvas');
+
+        // Página de Acesso
+        accessForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const accessName = document.getElementById('access-name').value;
+            const accessEmail = document.getElementById('access-email').value;
+            const accessPhone = document.getElementById('access-phone').value;
+            
+            // Preenche os campos no formulário principal
+            document.getElementById('name').value = accessName;
+            document.getElementById('email').value = accessEmail;
+            document.getElementById('phone').value = accessPhone;
+            
+            // Esconde acesso, mostra principal
+            accessPage.classList.add('hidden');
+            mainPage.classList.remove('hidden');
+        });
+
+        // Formulário de Pedido
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const total = 40 * quantity;
+            totalSpan.textContent = total.toFixed(2);
+            
+            // Gera Pix dinâmico
+            const pixPayload = generatePixPayload(total);
+            QRCode.toCanvas(qrCanvas, pixPayload, { width: 200 });
+            
+            // Mostra seção de pagamento
+            orderForm.style.display = 'none';
+            paymentSection.style.display = 'block';
+        });
+
+        // Botão Já Paguei
+        paidButton.addEventListener('click', () => {
+            paymentSection.style.display = 'none';
+            proofSection.style.display = 'block';
+        });
+
+        // Botão Enviar Comprovante
+        sendProofButton.addEventListener('click', () => {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const size = document.getElementById('size').value;
+            const quantity = document.getElementById('quantity').value;
+            const address = document.getElementById('address').value;
+            const total = totalSpan.textContent;
+            
+            const message = `Olá! Paguei R$ ${total} pelo pedido de ${quantity}x Camiseta tamanho ${size}.\nNome: ${name}\nEmail: ${email}\nTelefone: ${phone}\nEndereço: ${address}\n\nAnexando o comprovante de pagamento agora.`;
+            
+            const whatsappNumber = '5563992105628'; // Número sem parênteses ou traços
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank'); // Abre em nova aba para anexar arquivo
+        });
+    </script>
+</body>
+</html>
