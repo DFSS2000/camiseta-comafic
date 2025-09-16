@@ -161,7 +161,7 @@
                 <h2>Valor Total: R$ <span id="total"></span></h2>
                 <p>Escaneie o QR Code Pix abaixo para pagar. O código é dinâmico baseado no total.</p>
                 <canvas id="qr-canvas"></canvas>
-                <p><strong>Sua Chave Pix:</strong> comprovante@exemplo.com (substitua pela sua real no código JS)</p>
+                <p><strong>Sua Chave Pix:</strong> 44.496.224/0001-01</p>
                 <button id="paid-button">Paguei! Enviar Comprovante via WhatsApp</button>
             </div>
             
@@ -177,11 +177,11 @@
     </div>
 
     <script>
-        // Configurações Pix - SUBSTITUA PELOS SEUS DADOS REAIS
+        // Configurações Pix - Atualizado com seus dados
         const PIX_CONFIG = {
-            merchantName: 'COMAFIC COMOCIG', // Nome do beneficiário
-            merchantCity: 'SUA_CIDADE', // Cidade
-            pixKey: 'comprovante@exemplo.com', // Sua chave Pix (email, CPF, telefone ou chave aleatória)
+            merchantName: 'DF Imports', // Nome do beneficiário
+            merchantCity: 'SUA_CIDADE', // Substitua pela sua cidade real
+            pixKey: '44.496.224/0001-01', // Sua chave Pix (CNPJ fornecido)
             description: 'Compra Camiseta COMAFIC 2K25' // Descrição
         };
 
@@ -204,7 +204,7 @@
             // payload.push('5802BR'); // País
             
             // Merchant Category Code (52) - 0000 para genérico
-            payload.push('5303' + '986'); // CRC? Não, 52 é MCC: '52040000'
+            payload.push('5303' + '986'); // MCC genérico
             
             // Country Code (58)
             payload.push('5802BR');
